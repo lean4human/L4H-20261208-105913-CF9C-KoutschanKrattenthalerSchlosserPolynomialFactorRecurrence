@@ -24,6 +24,30 @@
           "value": "三个初始多项式与三阶递推可确定每个正整数阶的剩余因子。结合式 (8.10)，即可通过多项式运算求出原行列式。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower binomial index is 2j+3 ≥ 3. The rising products run through r=0,…,n−i−1 for i<n. The recurrence includes n=1 and uses only positive sizes. Its leading scalar is 3 in ℚ[x].",
+        "correspondence": {
+          "conclusion": "The three initial equalities and the order-three polynomial identity all concern the quotients of the determinant in (8.10) by its full normalization.",
+          "correspondence": "The definition uses Euclidean division in ℚ[x]. Nonzero normalization implies (N*p)/N=p. The factorization established in Theorem 16 therefore identifies the quotient with its unique monic factor of degree 2n−2.",
+          "definitions": "Fin n gives exactly the zero-based row and column ranges. The factorial division, sign of i in each binomial, 4^i row weight and leading coefficient agree with (8.10). The inner product over Finset.range (n-i) expands each rising factorial.",
+          "hypotheses": "The target includes the three values at sizes 1, 2 and 3 and quantifies over every natural n with 1 ≤ n for the recurrence. This represents every positive integer size.",
+          "reviewer": "site-review-k3trK1-EDYOHIOPpalQ_bvCph_w-WsNRMVWeG9r7M-4",
+          "scope": "The target covers the full recurrence and all three initial values of Conjecture 17. Section 11 refers to that conjecture again. Section 10 studies the separate four-parameter G determinants.",
+          "source_statement": "arXiv:2401.08481v1, §8, p. 24, Conjecture 17 and Theorem 16, equation (8.10), with the latter proved in §9."
+        },
+        "dependencies": "The formal file imports Mathlib.Algebra.Polynomial.FieldDivision and Mathlib.LinearAlgebra.Matrix.Determinant.Basic. Equation (1.2) gives the binomial convention. Theorem 16 and its proof in §9 give the factorization used to identify the source factor.",
+        "domains": "Use the polynomial ring ℚ[x] with one indeterminate and natural matrix sizes, restricted to positive sizes.",
+        "evidence": {
+          "audit_sha256": "3cbd48860b70ca2ef0943b0b6c82d87f4d8168218399340d1b0d514c5ac0b78d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee4ab1640215f821e0a70bc04d69620061e01e0d4a3f149affcd98204a4b341a"
+        },
+        "nonvacuity": "The size n=1 is admissible. Factorial ratios and powers of 6 are positive rationals, and every linear normalization factor is monic. Their product is nonzero.",
+        "preparer": "site-publication-4a09db60c61d8d75567e14f968450252eb6bafca",
+        "reviewer": "site-review-k3trK1-EDYOHIOPpalQ_bvCph_w-WsNRMVWeG9r7M-4",
+        "source_sha256": "d37ab52bf2021da5c62451f5abd9e746b13e4b38d2b9a208f1feef6186d05f05",
+        "target_digest": "640852155eb20013869dc42e44765ad14ba43a7db31eb1ac192d429dc4d08c17"
+      },
       "source": {
         "authors": [
           "Christoph Koutschan",
@@ -36,7 +60,7 @@
         "revision": "4a09db60c61d8d75567e14f968450252eb6bafca",
         "sha256": "d37ab52bf2021da5c62451f5abd9e746b13e4b38d2b9a208f1feef6186d05f05"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "640852155eb20013869dc42e44765ad14ba43a7db31eb1ac192d429dc4d08c17"
     }
   }

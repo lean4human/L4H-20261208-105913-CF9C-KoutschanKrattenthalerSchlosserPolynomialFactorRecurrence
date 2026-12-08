@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-105913-CF9C-KoutschanKrattenthalerSchlosserPolynomialFactorRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that the polynomial factors defined by (8.10) have the following initial values.\n\n$$\n\\begin{aligned}\n\\operatorname{Pol}_1(x)&=1,\\\\\n\\operatorname{Pol}_2(x)&=\\frac{3x^2+31x+60}{3},\\\\\n\\operatorname{Pol}_3(x)&=\\frac{9x^4+234x^3+2061x^2+6956x+7680}{9}.\n\\end{aligned}\n$$\n\nProve the following polynomial identity for every integer $n\\ge 1$.\n\n$$\n\\begin{aligned}\n&3\\operatorname{Pol}_{n+3}(x)\n-2\\bigl(18n^2+9nx+72n-3x^2-3x+49\\bigr)\\operatorname{Pol}_{n+2}(x)\\\\\n&\\quad+\\bigl(135n^4+108n^3x+810n^3-54n^2x^2+108n^2x+1395n^2\\\\\n&\\qquad\\quad-52nx^3-510nx^2-1100nx+120n-9x^4-152x^3-855x^2-1780x-1020\\bigr)\n\\operatorname{Pol}_{n+1}(x)\\\\\n&\\quad-6(n+1)(n-x-2)(n+x+2)(3n+x+3)(3n+x+5)(3n+x+7)\\operatorname{Pol}_n(x)=0.\n\\end{aligned}\n$$",
+          "title": "Koutschan–Krattenthaler–Schlosser Conjecture 17 on the recurrence for a determinant’s polynomial factor",
+          "value": "The three initial polynomials and the order-three recurrence would determine the residual factor at every positive size. Combined with (8.10), they would allow the determinant to be evaluated using polynomial arithmetic."
+        },
+        "zh": {
+          "statement": "证明式 (8.10) 所确定的多项式因子具有以下三个初值。\n\n$$\n\\begin{aligned}\n\\operatorname{Pol}_1(x)&=1,\\\\\n\\operatorname{Pol}_2(x)&=\\frac{3x^2+31x+60}{3},\\\\\n\\operatorname{Pol}_3(x)&=\\frac{9x^4+234x^3+2061x^2+6956x+7680}{9}.\n\\end{aligned}\n$$\n\n证明对每个整数 $n\\ge 1$，下列多项式恒等式成立。\n\n$$\n\\begin{aligned}\n&3\\operatorname{Pol}_{n+3}(x)\n-2\\bigl(18n^2+9nx+72n-3x^2-3x+49\\bigr)\\operatorname{Pol}_{n+2}(x)\\\\\n&\\quad+\\bigl(135n^4+108n^3x+810n^3-54n^2x^2+108n^2x+1395n^2\\\\\n&\\qquad\\quad-52nx^3-510nx^2-1100nx+120n-9x^4-152x^3-855x^2-1780x-1020\\bigr)\n\\operatorname{Pol}_{n+1}(x)\\\\\n&\\quad-6(n+1)(n-x-2)(n+x+2)(3n+x+3)(3n+x+5)(3n+x+7)\\operatorname{Pol}_n(x)=0.\n\\end{aligned}\n$$",
+          "title": "Koutschan–Krattenthaler–Schlosser 猜想 17：行列式多项式因子的递推",
+          "value": "三个初始多项式与三阶递推可确定每个正整数阶的剩余因子。结合式 (8.10)，即可通过多项式运算求出原行列式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Koutschan",
+          "Christian Krattenthaler",
+          "Michael J. Schlosser"
+        ],
+        "locator": "arXiv:2401.08481v1, §8, p. 24, Conjecture 17 (recurrence and all three initial values), immediately after Theorem 16, equation (8.10). Theorem 16 is proved in §9.",
+        "path": "README.md",
+        "prior_credit": "The authors prove (8.10), with its full normalization and a monic residual polynomial of degree 2n−2, in Theorem 16 and §9. They give the recurrence and three initial values as Conjecture 17, and identify the precise description of this factor as open in §11 of v1.\n\n作者在定理 16 及第 9 节证明式 (8.10)，给出完整归一化因子，并证明剩余因子是次数为 2n−2 的首一多项式。猜想 17 提出递推和三个初值。固定版第 11 节把该因子的精确刻画列为开放问题。",
+        "revision": "4a09db60c61d8d75567e14f968450252eb6bafca",
+        "sha256": "d37ab52bf2021da5c62451f5abd9e746b13e4b38d2b9a208f1feef6186d05f05"
+      },
+      "state": "preparing",
+      "target_digest": "640852155eb20013869dc42e44765ad14ba43a7db31eb1ac192d429dc4d08c17"
+    }
+  }
 }

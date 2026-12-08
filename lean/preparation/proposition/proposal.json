@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb{Q}[x]$ with $x$ an indeterminate. For $a\\in\\mathbb Q[x]$ and nonnegative integer $k$, use the generalized binomial coefficient and rising factorial below. Empty products equal 1.\n\n$$\n\\binom{a}{k}=\\frac{1}{k!}\\prod_{r=0}^{k-1}(a-r),\\qquad\n(a)_k=\\prod_{r=0}^{k-1}(a+r).\n$$",
+      "id": "binomial-convention",
+      "lean_fragment": "noncomputable def KKS17.binom (a : Polynomial ℚ) (k : ℕ) : Polynomial ℚ :=\n  C ((k.factorial : ℚ)⁻¹) * ∏ r ∈ Finset.range k, (a - C (r : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge1$, define the matrix $D_n(x)$ and the normalization $N_n(x)$ by\n\n$$\nD_n(x)=\n\\left(\n4^i\\binom{x+i+2j+3}{2j+3}\n+\\binom{x-i+2j+3}{2j+3}\n\\right)_{0\\le i,j<n},\n$$",
+      "id": "determinant-definition",
+      "lean_fragment": "noncomputable def KKS17.determinant (n : ℕ) : Polynomial ℚ :=\n  (Matrix.of fun i j : Fin n =>\n    C ((4 : ℚ) ^ i.val) *\n        binom (X + C (i.val : ℚ) + C (2 * (j.val : ℚ) + 3)) (2 * j.val + 3) +\n      binom (X - C (i.val : ℚ) + C (2 * (j.val : ℚ) + 3)) (2 * j.val + 3)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nN_n(x)=\n\\left(2\\cdot 6^{\\binom{n}{2}}\\prod_{i=0}^{n-1}\\frac{i!}{(2i+3)!}\\right)\n(x+2)(x+3)\\prod_{i=0}^{n-1}(x+3i+1)_{n-i}.\n$$\n\nTheorem 16, equation (8.10), gives the factorization\n\n$$\n\\det D_n(x)=N_n(x)\\operatorname{Pol}_n(x).\n$$\n\nThe factor $\\operatorname{Pol}_n(x)$ is monic of degree $2n-2$. Since $N_n(x)$ is nonzero, this identifies $\\operatorname{Pol}_n(x)$ as the exact polynomial quotient.",
+      "id": "normalization-and-factor",
+      "lean_fragment": "noncomputable def KKS17.normalization (n : ℕ) : Polynomial ℚ :=\n  C (2 * (6 : ℚ) ^ n.choose 2 *\n      ∏ i ∈ Finset.range n, ((i.factorial : ℚ) / ((2 * i + 3).factorial : ℚ))) *\n    (X + 2) * (X + 3) *\n    (∏ i ∈ Finset.range n, ∏ r ∈ Finset.range (n - i),\n      (X + C (3 * (i : ℚ) + 1 + (r : ℚ))))\n\n/-- The polynomial quotient in (8.10), used only at positive sizes. -/\nnoncomputable def KKS17.pol (n : ℕ) : Polynomial ℚ :=\n  determinant n / normalization n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the polynomial factors defined by (8.10) have the following initial values.\n\n$$\n\\begin{aligned}\n\\operatorname{Pol}_1(x)&=1,\\\\\n\\operatorname{Pol}_2(x)&=\\frac{3x^2+31x+60}{3},\\\\\n\\operatorname{Pol}_3(x)&=\\frac{9x^4+234x^3+2061x^2+6956x+7680}{9}.\n\\end{aligned}\n$$",
+      "id": "three-initial-values",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  KKS17.pol 1 = 1 ∧\n  KKS17.pol 2 = C (1 / 3 : ℚ) * (3 * X^2 + 31 * X + 60) ∧\n  KKS17.pol 3 = C (1 / 9 : ℚ) * (9 * X^4 + 234 * X^3 + 2061 * X^2 + 6956 * X + 7680) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following polynomial identity for every integer $n\\ge 1$.\n\n$$\n\\begin{aligned}\n&3\\operatorname{Pol}_{n+3}(x)\n-2\\bigl(18n^2+9nx+72n-3x^2-3x+49\\bigr)\\operatorname{Pol}_{n+2}(x)\\\\\n&\\quad+\\bigl(135n^4+108n^3x+810n^3-54n^2x^2+108n^2x+1395n^2\\\\\n&\\qquad\\quad-52nx^3-510nx^2-1100nx+120n-9x^4-152x^3-855x^2-1780x-1020\\bigr)\n\\operatorname{Pol}_{n+1}(x)\\\\\n&\\quad-6(n+1)(n-x-2)(n+x+2)(3n+x+3)(3n+x+5)(3n+x+7)\\operatorname{Pol}_n(x)=0.\n\\end{aligned}\n$$",
+      "id": "positive-size-recurrence",
+      "lean_fragment": "noncomputable def KKS17.recurrence (n : ℕ) : Polynomial ℚ :=\n  let a : Polynomial ℚ := C (n : ℚ)\n  3 * pol (n + 3) -\n    2 * (18 * a^2 + 9 * a * X + 72 * a - 3 * X^2 - 3 * X + 49) * pol (n + 2) +\n    (135 * a^4 + 108 * a^3 * X + 810 * a^3 - 54 * a^2 * X^2 + 108 * a^2 * X +\n      1395 * a^2 - 52 * a * X^3 - 510 * a * X^2 - 1100 * a * X + 120 * a -\n      9 * X^4 - 152 * X^3 - 855 * X^2 - 1780 * X - 1020) * pol (n + 1) -\n    6 * (a + 1) * (a - X - 2) * (a + X + 2) * (3 * a + X + 3) *\n      (3 * a + X + 5) * (3 * a + X + 7) * pol n\n\n/-- Koutschan–Krattenthaler–Schlosser, arXiv:2401.08481v1, Conjecture 17. -/\ndef wishpool_target_prop : Prop :=\n  KKS17.pol 1 = 1 ∧\n  KKS17.pol 2 = C (1 / 3 : ℚ) * (3 * X^2 + 31 * X + 60) ∧\n  KKS17.pol 3 = C (1 / 9 : ℚ) * (9 * X^4 + 234 * X^3 + 2061 * X^2 + 6956 * X + 7680) ∧\n  ∀ n : ℕ, 1 ≤ n → KKS17.recurrence n = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a09db60c61d8d75567e14f968450252eb6bafca",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target constructs the quotient from the determinant and its full normalization, then states the three initial values and the recurrence for every n ≥ 1.",
+      "credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser stated Conjecture 17 on 16 January 2024 in arXiv:2401.08481v1. They prove the determinant factorization and the degree and monicity of its factor in Theorem 16 and §9. The recurrence is posed in §8 and the description of the factor is identified as open in §11 of that version.",
+      "motivation": "Theorem 16 isolates a monic polynomial factor of degree 2n−2 in a binomial determinant. The three initial values and the conjectured recurrence would determine that factor for all positive sizes.",
+      "statement": "Show that the polynomial factors defined by (8.10) have the following initial values.\n\n$$\n\\begin{aligned}\n\\operatorname{Pol}_1(x)&=1,\\\\\n\\operatorname{Pol}_2(x)&=\\frac{3x^2+31x+60}{3},\\\\\n\\operatorname{Pol}_3(x)&=\\frac{9x^4+234x^3+2061x^2+6956x+7680}{9}.\n\\end{aligned}\n$$\n\nProve the following polynomial identity for every integer $n\\ge 1$.\n\n$$\n\\begin{aligned}\n&3\\operatorname{Pol}_{n+3}(x)\n-2\\bigl(18n^2+9nx+72n-3x^2-3x+49\\bigr)\\operatorname{Pol}_{n+2}(x)\\\\\n&\\quad+\\bigl(135n^4+108n^3x+810n^3-54n^2x^2+108n^2x+1395n^2\\\\\n&\\qquad\\quad-52nx^3-510nx^2-1100nx+120n-9x^4-152x^3-855x^2-1780x-1020\\bigr)\n\\operatorname{Pol}_{n+1}(x)\\\\\n&\\quad-6(n+1)(n-x-2)(n+x+2)(3n+x+3)(3n+x+5)(3n+x+7)\\operatorname{Pol}_n(x)=0.\n\\end{aligned}\n$$",
+      "title": "Koutschan–Krattenthaler–Schlosser Conjecture 17 on the recurrence for a determinant’s polynomial factor"
+    },
+    "zh": {
+      "contribution": "冻结目标用行列式除以完整归一化因子构造该多项式，保留三个初值和对每个 n ≥ 1 的递推。",
+      "credit": "Christoph Koutschan、Christian Krattenthaler 和 Michael J. Schlosser 于 2024 年 1 月 16 日在 arXiv:2401.08481v1 提出猜想 17。三位作者在定理 16 与第 9 节证明了行列式分解以及多项式因子的次数和首一性。",
+      "motivation": "定理 16 将一个二项式行列式分解出次数为 2n−2 的首一因子。若三个初值与递推成立，它们将确定每个正整数阶的因子。",
+      "statement": "证明式 (8.10) 所确定的多项式因子具有以下三个初值。\n\n$$\n\\begin{aligned}\n\\operatorname{Pol}_1(x)&=1,\\\\\n\\operatorname{Pol}_2(x)&=\\frac{3x^2+31x+60}{3},\\\\\n\\operatorname{Pol}_3(x)&=\\frac{9x^4+234x^3+2061x^2+6956x+7680}{9}.\n\\end{aligned}\n$$\n\n证明对每个整数 $n\\ge 1$，下列多项式恒等式成立。\n\n$$\n\\begin{aligned}\n&3\\operatorname{Pol}_{n+3}(x)\n-2\\bigl(18n^2+9nx+72n-3x^2-3x+49\\bigr)\\operatorname{Pol}_{n+2}(x)\\\\\n&\\quad+\\bigl(135n^4+108n^3x+810n^3-54n^2x^2+108n^2x+1395n^2\\\\\n&\\qquad\\quad-52nx^3-510nx^2-1100nx+120n-9x^4-152x^3-855x^2-1780x-1020\\bigr)\n\\operatorname{Pol}_{n+1}(x)\\\\\n&\\quad-6(n+1)(n-x-2)(n+x+2)(3n+x+3)(3n+x+5)(3n+x+7)\\operatorname{Pol}_n(x)=0.\n\\end{aligned}\n$$",
+      "title": "Koutschan–Krattenthaler–Schlosser 猜想 17：行列式多项式因子的递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-105913-CF9C-KoutschanKrattenthalerSchlosserPolynomialFactorRecurrence",
+  "review_scope": {
+    "boundary_cases": "The lower binomial index is 2j+3 ≥ 3. The rising products run through r=0,…,n−i−1 for i<n. The recurrence includes n=1 and uses only positive sizes. Its leading scalar is 3 in ℚ[x].",
+    "correspondence": {
+      "conclusion": "The three initial equalities and the order-three polynomial identity all concern the quotients of the determinant in (8.10) by its full normalization.",
+      "correspondence": "The definition uses Euclidean division in ℚ[x]. Nonzero normalization implies (N*p)/N=p. The factorization established in Theorem 16 therefore identifies the quotient with its unique monic factor of degree 2n−2.",
+      "definitions": "Fin n gives exactly the zero-based row and column ranges. The factorial division, sign of i in each binomial, 4^i row weight and leading coefficient agree with (8.10). The inner product over Finset.range (n-i) expands each rising factorial.",
+      "hypotheses": "The target includes the three values at sizes 1, 2 and 3 and quantifies over every natural n with 1 ≤ n for the recurrence. This represents every positive integer size.",
+      "reviewer": "site-review-k3trK1-EDYOHIOPpalQ_bvCph_w-WsNRMVWeG9r7M-4",
+      "scope": "The target covers the full recurrence and all three initial values of Conjecture 17. Section 11 refers to that conjecture again. Section 10 studies the separate four-parameter G determinants.",
+      "source_statement": "arXiv:2401.08481v1, §8, p. 24, Conjecture 17 and Theorem 16, equation (8.10), with the latter proved in §9."
+    },
+    "dependencies": "The formal file imports Mathlib.Algebra.Polynomial.FieldDivision and Mathlib.LinearAlgebra.Matrix.Determinant.Basic. Equation (1.2) gives the binomial convention. Theorem 16 and its proof in §9 give the factorization used to identify the source factor.",
+    "domains": "Use the polynomial ring ℚ[x] with one indeterminate and natural matrix sizes, restricted to positive sizes.",
+    "nonvacuity": "The size n=1 is admissible. Factorial ratios and powers of 6 are positive rationals, and every linear normalization factor is monic. Their product is nonzero.",
+    "preparer": "site-publication-4a09db60c61d8d75567e14f968450252eb6bafca",
+    "reviewer": "site-review-k3trK1-EDYOHIOPpalQ_bvCph_w-WsNRMVWeG9r7M-4",
+    "source_sha256": "d37ab52bf2021da5c62451f5abd9e746b13e4b38d2b9a208f1feef6186d05f05",
+    "target_digest": "640852155eb20013869dc42e44765ad14ba43a7db31eb1ac192d429dc4d08c17"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Koutschan",
+      "Christian Krattenthaler",
+      "Michael J. Schlosser"
+    ],
+    "locator": "arXiv:2401.08481v1, §8, p. 24, Conjecture 17 (recurrence and all three initial values), immediately after Theorem 16, equation (8.10). Theorem 16 is proved in §9.",
+    "path": "README.md",
+    "prior_credit": "The authors prove (8.10), with its full normalization and a monic residual polynomial of degree 2n−2, in Theorem 16 and §9. They give the recurrence and three initial values as Conjecture 17, and identify the precise description of this factor as open in §11 of v1.\n\n作者在定理 16 及第 9 节证明式 (8.10)，给出完整归一化因子，并证明剩余因子是次数为 2n−2 的首一多项式。猜想 17 提出递推和三个初值。固定版第 11 节把该因子的精确刻画列为开放问题。",
+    "revision": "4a09db60c61d8d75567e14f968450252eb6bafca",
+    "sha256": "d37ab52bf2021da5c62451f5abd9e746b13e4b38d2b9a208f1feef6186d05f05"
+  },
+  "source_digest": "d37ab52bf2021da5c62451f5abd9e746b13e4b38d2b9a208f1feef6186d05f05",
+  "sources": {
+    "README.md": {
+      "sha256": "d37ab52bf2021da5c62451f5abd9e746b13e4b38d2b9a208f1feef6186d05f05"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.FieldDivision\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen scoped BigOperators\nopen Polynomial\n\n/-- Equation (1.2) for the nonnegative lower indices used in (8.10). -/\nnoncomputable def KKS17.binom (a : Polynomial ℚ) (k : ℕ) : Polynomial ℚ :=\n  C ((k.factorial : ℚ)⁻¹) * ∏ r ∈ Finset.range k, (a - C (r : ℚ))\n\n/-- The determinant of the matrix D_n(x) from (8.10). -/\nnoncomputable def KKS17.determinant (n : ℕ) : Polynomial ℚ :=\n  (Matrix.of fun i j : Fin n =>\n    C ((4 : ℚ) ^ i.val) *\n        binom (X + C (i.val : ℚ) + C (2 * (j.val : ℚ) + 3)) (2 * j.val + 3) +\n      binom (X - C (i.val : ℚ) + C (2 * (j.val : ℚ) + 3)) (2 * j.val + 3)).det\n\n/-- The full factor multiplying Pol_n(x) in Theorem 16. -/\nnoncomputable def KKS17.normalization (n : ℕ) : Polynomial ℚ :=\n  C (2 * (6 : ℚ) ^ n.choose 2 *\n      ∏ i ∈ Finset.range n, ((i.factorial : ℚ) / ((2 * i + 3).factorial : ℚ))) *\n    (X + 2) * (X + 3) *\n    (∏ i ∈ Finset.range n, ∏ r ∈ Finset.range (n - i),\n      (X + C (3 * (i : ℚ) + 1 + (r : ℚ))))\n\n/-- The polynomial quotient in (8.10), used only at positive sizes. -/\nnoncomputable def KKS17.pol (n : ℕ) : Polynomial ℚ :=\n  determinant n / normalization n\n\n/-- The left-hand side of the conjectured recurrence. -/\nnoncomputable def KKS17.recurrence (n : ℕ) : Polynomial ℚ :=\n  let a : Polynomial ℚ := C (n : ℚ)\n  3 * pol (n + 3) -\n    2 * (18 * a^2 + 9 * a * X + 72 * a - 3 * X^2 - 3 * X + 49) * pol (n + 2) +\n    (135 * a^4 + 108 * a^3 * X + 810 * a^3 - 54 * a^2 * X^2 + 108 * a^2 * X +\n      1395 * a^2 - 52 * a * X^3 - 510 * a * X^2 - 1100 * a * X + 120 * a -\n      9 * X^4 - 152 * X^3 - 855 * X^2 - 1780 * X - 1020) * pol (n + 1) -\n    6 * (a + 1) * (a - X - 2) * (a + X + 2) * (3 * a + X + 3) *\n      (3 * a + X + 5) * (3 * a + X + 7) * pol n\n\n/-- Koutschan–Krattenthaler–Schlosser, arXiv:2401.08481v1, Conjecture 17. -/\ndef wishpool_target_prop : Prop :=\n  KKS17.pol 1 = 1 ∧\n  KKS17.pol 2 = C (1 / 3 : ℚ) * (3 * X^2 + 31 * X + 60) ∧\n  KKS17.pol 3 = C (1 / 9 : ℚ) * (9 * X^4 + 234 * X^3 + 2061 * X^2 + 6956 * X + 7680) ∧\n  ∀ n : ℕ, 1 ≤ n → KKS17.recurrence n = 0\n",
+    "state": "preparing",
+    "target_digest": "640852155eb20013869dc42e44765ad14ba43a7db31eb1ac192d429dc4d08c17"
+  },
+  "target_id": "proposition"
+}

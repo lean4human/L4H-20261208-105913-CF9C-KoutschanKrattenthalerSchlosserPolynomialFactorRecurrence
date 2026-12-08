@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower binomial index is 2j+3 ≥ 3. The rising products run through r=0,…,n−i−1 for i<n. The recurrence includes n=1 and uses only positive sizes. Its leading scalar is 3 in ℚ[x].",
+      "clause": "binomial-convention",
+      "conclusion": "The reciprocal factorial times the falling product gives (1.2) on the required branch.",
+      "definitions": "Fin n gives exactly the zero-based row and column ranges. The factorial division, sign of i in each binomial, 4^i row weight and leading coefficient agree with (8.10). The inner product over Finset.range (n-i) expands each rising factorial. The definition uses Euclidean division in ℚ[x]. Nonzero normalization implies (N*p)/N=p. The factorization established in Theorem 16 therefore identifies the quotient with its unique monic factor of degree 2n−2.",
+      "dependencies": "The formal file imports Mathlib.Algebra.Polynomial.FieldDivision and Mathlib.LinearAlgebra.Matrix.Determinant.Basic. Equation (1.2) gives the binomial convention. Theorem 16 and its proof in §9 give the factorization used to identify the source factor.",
+      "hypotheses": "All matrix indices 2j+3 are positive.",
+      "nonvacuity": "The size n=1 is admissible. Factorial ratios and powers of 6 are positive rationals, and every linear normalization factor is monic. Their product is nonzero.",
+      "quantifiers": "a is a polynomial and k is a natural number.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser stated Conjecture 17 on 16 January 2024 in arXiv:2401.08481v1. They prove the determinant factorization and the degree and monicity of its factor in Theorem 16 and §9. The recurrence is posed in §8 and the description of the factor is identified as open in §11 of that version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower binomial index is 2j+3 ≥ 3. The rising products run through r=0,…,n−i−1 for i<n. The recurrence includes n=1 and uses only positive sizes. Its leading scalar is 3 in ℚ[x].",
+      "clause": "determinant-definition",
+      "conclusion": "Matrix.det uses the two summands of (8.10) with 4^i on the first summand.",
+      "definitions": "Fin n gives exactly the zero-based row and column ranges. The factorial division, sign of i in each binomial, 4^i row weight and leading coefficient agree with (8.10). The inner product over Finset.range (n-i) expands each rising factorial. The definition uses Euclidean division in ℚ[x]. Nonzero normalization implies (N*p)/N=p. The factorization established in Theorem 16 therefore identifies the quotient with its unique monic factor of degree 2n−2.",
+      "dependencies": "The formal file imports Mathlib.Algebra.Polynomial.FieldDivision and Mathlib.LinearAlgebra.Matrix.Determinant.Basic. Equation (1.2) gives the binomial convention. Theorem 16 and its proof in §9 give the factorization used to identify the source factor.",
+      "hypotheses": "The paper considers every positive n.",
+      "nonvacuity": "The size n=1 is admissible. Factorial ratios and powers of 6 are positive rationals, and every linear normalization factor is monic. Their product is nonzero.",
+      "quantifiers": "Both indices range independently over Fin n.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser stated Conjecture 17 on 16 January 2024 in arXiv:2401.08481v1. They prove the determinant factorization and the degree and monicity of its factor in Theorem 16 and §9. The recurrence is posed in §8 and the description of the factor is identified as open in §11 of that version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower binomial index is 2j+3 ≥ 3. The rising products run through r=0,…,n−i−1 for i<n. The recurrence includes n=1 and uses only positive sizes. Its leading scalar is 3 in ℚ[x].",
+      "clause": "normalization-and-factor",
+      "conclusion": "The definition uses Euclidean division in ℚ[x]. Nonzero normalization implies (N*p)/N=p. The factorization established in Theorem 16 therefore identifies the quotient with its unique monic factor of degree 2n−2.",
+      "definitions": "Fin n gives exactly the zero-based row and column ranges. The factorial division, sign of i in each binomial, 4^i row weight and leading coefficient agree with (8.10). The inner product over Finset.range (n-i) expands each rising factorial. The definition uses Euclidean division in ℚ[x]. Nonzero normalization implies (N*p)/N=p. The factorization established in Theorem 16 therefore identifies the quotient with its unique monic factor of degree 2n−2.",
+      "dependencies": "The formal file imports Mathlib.Algebra.Polynomial.FieldDivision and Mathlib.LinearAlgebra.Matrix.Determinant.Basic. Equation (1.2) gives the binomial convention. Theorem 16 and its proof in §9 give the factorization used to identify the source factor.",
+      "hypotheses": "Theorem 16 supplies the exact factorization.",
+      "nonvacuity": "The size n=1 is admissible. Factorial ratios and powers of 6 are positive rationals, and every linear normalization factor is monic. Their product is nonzero.",
+      "quantifiers": "The normalization is a polynomial at every positive n.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser stated Conjecture 17 on 16 January 2024 in arXiv:2401.08481v1. They prove the determinant factorization and the degree and monicity of its factor in Theorem 16 and §9. The recurrence is posed in §8 and the description of the factor is identified as open in §11 of that version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower binomial index is 2j+3 ≥ 3. The rising products run through r=0,…,n−i−1 for i<n. The recurrence includes n=1 and uses only positive sizes. Its leading scalar is 3 in ℚ[x].",
+      "clause": "three-initial-values",
+      "conclusion": "The numerators and the denominators 1, 3 and 9 match Conjecture 17.",
+      "definitions": "Fin n gives exactly the zero-based row and column ranges. The factorial division, sign of i in each binomial, 4^i row weight and leading coefficient agree with (8.10). The inner product over Finset.range (n-i) expands each rising factorial. The definition uses Euclidean division in ℚ[x]. Nonzero normalization implies (N*p)/N=p. The factorization established in Theorem 16 therefore identifies the quotient with its unique monic factor of degree 2n−2.",
+      "dependencies": "The formal file imports Mathlib.Algebra.Polynomial.FieldDivision and Mathlib.LinearAlgebra.Matrix.Determinant.Basic. Equation (1.2) gives the binomial convention. Theorem 16 and its proof in §9 give the factorization used to identify the source factor.",
+      "hypotheses": "Each of the three sizes is positive.",
+      "nonvacuity": "The size n=1 is admissible. Factorial ratios and powers of 6 are positive rationals, and every linear normalization factor is monic. Their product is nonzero.",
+      "quantifiers": "The initial conditions are equalities in ℚ[x] at sizes 1, 2 and 3.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser stated Conjecture 17 on 16 January 2024 in arXiv:2401.08481v1. They prove the determinant factorization and the degree and monicity of its factor in Theorem 16 and §9. The recurrence is posed in §8 and the description of the factor is identified as open in §11 of that version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower binomial index is 2j+3 ≥ 3. The rising products run through r=0,…,n−i−1 for i<n. The recurrence includes n=1 and uses only positive sizes. Its leading scalar is 3 in ℚ[x].",
+      "clause": "positive-size-recurrence",
+      "conclusion": "The four coefficients, including all signs, powers and linear factors, match the displayed identity.",
+      "definitions": "Fin n gives exactly the zero-based row and column ranges. The factorial division, sign of i in each binomial, 4^i row weight and leading coefficient agree with (8.10). The inner product over Finset.range (n-i) expands each rising factorial. The definition uses Euclidean division in ℚ[x]. Nonzero normalization implies (N*p)/N=p. The factorization established in Theorem 16 therefore identifies the quotient with its unique monic factor of degree 2n−2.",
+      "dependencies": "The formal file imports Mathlib.Algebra.Polynomial.FieldDivision and Mathlib.LinearAlgebra.Matrix.Determinant.Basic. Equation (1.2) gives the binomial convention. Theorem 16 and its proof in §9 give the factorization used to identify the source factor.",
+      "hypotheses": "The recurrence starts at n=1, using sizes n through n+3.",
+      "nonvacuity": "The size n=1 is admissible. Factorial ratios and powers of 6 are positive rationals, and every linear normalization factor is monic. Their product is nonzero.",
+      "quantifiers": "The target includes the three values at sizes 1, 2 and 3 and quantifies over every natural n with 1 ≤ n for the recurrence. This represents every positive integer size.",
+      "scope_and_credit": "Christoph Koutschan, Christian Krattenthaler and Michael J. Schlosser stated Conjecture 17 on 16 January 2024 in arXiv:2401.08481v1. They prove the determinant factorization and the degree and monicity of its factor in Theorem 16 and §9. The recurrence is posed in §8 and the description of the factor is identified as open in §11 of that version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee4ab1640215f821e0a70bc04d69620061e01e0d4a3f149affcd98204a4b341a",
+  "repository": "lean4human/L4H-20261208-105913-CF9C-KoutschanKrattenthalerSchlosserPolynomialFactorRecurrence",
+  "reviewer_operation": "site-review-k3trK1-EDYOHIOPpalQ_bvCph_w-WsNRMVWeG9r7M-4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared both decoded publication locales, the frozen README and the official Target.lean with (1.2), the rising factorial convention, (8.10), Conjecture 17 and the proof of Theorem 16. Each binomial, range, power, factorial ratio and linear factor in the normalization matches. The source factor equals the Lean quotient because Theorem 16 gives the factorization and the divisor is nonzero. The target includes each of the three initial polynomials and every coefficient of the recurrence at every positive size, with no extra hypothesis. Section 11 confirms the open status in the fixed 2024 version. The authors and the precise paper location match the source.",
+  "source_digest": "d37ab52bf2021da5c62451f5abd9e746b13e4b38d2b9a208f1feef6186d05f05",
+  "target_id": "proposition"
+}
